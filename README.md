@@ -163,5 +163,5 @@
 vimitha-pro-coding/
 ├── frontend/   -> React + TypeScript interfaces
 ├── backend/    -> Express & FastAPI services + SQLite3
-├── tools/      -> Python OOP, CustomTkinter & Socket scripts
-└── system/     -> Linux, Bash & C++ experiments
+├── tools/      -> Python Scripts & Libraries
+└── system/     -> Linux & Bash
