@@ -73,7 +73,7 @@
 
 <br />
 
-### Featured &amp; Active Projects
+### Active Projects
 
 <table>
   <tr>
@@ -135,8 +135,6 @@
 </table>
 
 <br />
-
-### Future Projects
 
 ### Future Projects
 
