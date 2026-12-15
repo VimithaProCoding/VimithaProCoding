@@ -1,0 +1,291 @@
+name: Night City Dev Runner SVG
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - ".github/workflows/night-city-runner.yml"
+      - "README.md"
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-runner-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Night City Dev Runner pixel SVG
+        run: |
+          mkdir -p assets
+          cat << 'EOF' > assets/night-city-runner.svg
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" shape-rendering="crispEdges">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#05030a" />
+                <stop offset="55%" stop-color="#180830" />
+                <stop offset="100%" stop-color="#3b0d5c" />
+              </linearGradient>
+              <linearGradient id="neonRoad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#581c87" />
+                <stop offset="50%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+              <style>
+                @keyframes cloudMove {
+                  0% { transform: translateX(0px); }
+                  100% { transform: translateX(-860px); }
+                }
+                @keyframes cityFarMove {
+                  0% { transform: translateX(0px); }
+                  100% { transform: translateX(-800px); }
+                }
+                @keyframes cityNearMove {
+                  0% { transform: translateX(0px); }
+                  100% { transform: translateX(-800px); }
+                }
+                @keyframes groundScroll {
+                  0% { transform: translateX(0px); }
+                  100% { transform: translateX(-80px); }
+                }
+                @keyframes runnerJump {
+                  0%, 100% { transform: translateY(0px); }
+                  18% { transform: translateY(-34px); }
+                  36% { transform: translateY(0px); }
+                  54% { transform: translateY(0px); }
+                  72% { transform: translateY(-42px); }
+                  88% { transform: translateY(0px); }
+                }
+                @keyframes legSwapA {
+                  0%, 49% { opacity: 1; }
+                  50%, 100% { opacity: 0; }
+                }
+                @keyframes legSwapB {
+                  0%, 49% { opacity: 0; }
+                  50%, 100% { opacity: 1; }
+                }
+                @keyframes blockFloatA {
+                  0% { transform: translateX(840px) translateY(0px); }
+                  50% { transform: translateX(400px) translateY(-8px); }
+                  100% { transform: translateX(-80px) translateY(0px); }
+                }
+                @keyframes blockFloatB {
+                  0% { transform: translateX(960px) translateY(-6px); }
+                  50% { transform: translateX(460px) translateY(4px); }
+                  100% { transform: translateX(-80px) translateY(-6px); }
+                }
+                @keyframes starTwinkle {
+                  0%, 100% { opacity: 0.25; }
+                  50% { opacity: 1; }
+                }
+                @keyframes windowBlink {
+                  0%, 100% { fill: #f472b6; }
+                  50% { fill: #a855f7; }
+                }
+
+                .clouds { animation: cloudMove 26s linear infinite; }
+                .city-far { animation: cityFarMove 18s linear infinite; }
+                .city-near { animation: cityNearMove 10s linear infinite; }
+                .road-grid { animation: groundScroll 0.65s linear infinite; }
+                .runner-body { animation: runnerJump 3.2s ease-in-out infinite; }
+                .leg-a { animation: legSwapA 0.28s infinite; }
+                .leg-b { animation: legSwapB 0.28s infinite; }
+                .code-block-a { animation: blockFloatA 3.2s linear infinite; }
+                .code-block-b { animation: blockFloatB 4.4s linear infinite; }
+                .star-1 { animation: starTwinkle 1.8s ease-in-out infinite; }
+                .star-2 { animation: starTwinkle 2.6s ease-in-out infinite 0.7s; }
+                .win-glow { animation: windowBlink 2.2s ease-in-out infinite; }
+              </style>
+            </defs>
+
+            <!-- Sky & Neon Moon -->
+            <rect width="800" height="220" fill="url(#skyGrad)" />
+            <rect x="650" y="24" width="32" height="32" fill="#ec4899" opacity="0.22" />
+            <rect x="656" y="30" width="20" height="20" fill="#f9a8d4" />
+
+            <!-- Twinkling Pixel Stars -->
+            <g fill="#f5d0fe">
+              <rect class="star-1" x="70" y="26" width="4" height="4" />
+              <rect class="star-2" x="190" y="42" width="4" height="4" />
+              <rect class="star-1" x="320" y="20" width="4" height="4" />
+              <rect class="star-2" x="455" y="36" width="4" height="4" />
+              <rect class="star-1" x="565" y="22" width="4" height="4" />
+              <rect class="star-2" x="735" y="54" width="4" height="4" />
+            </g>
+
+            <!-- Pixel Clouds -->
+            <g class="clouds" fill="#4c1d95" opacity="0.75">
+              <rect x="110" y="44" width="44" height="10" />
+              <rect x="122" y="38" width="22" height="6" />
+              <rect x="360" y="58" width="52" height="10" />
+              <rect x="374" y="52" width="24" height="6" />
+              <rect x="610" y="40" width="48" height="10" />
+              <rect x="622" y="34" width="22" height="6" />
+              <!-- Duplicate for seamless loop -->
+              <rect x="970" y="44" width="44" height="10" />
+              <rect x="982" y="38" width="22" height="6" />
+              <rect x="1220" y="58" width="52" height="10" />
+              <rect x="1234" y="52" width="24" height="6" />
+            </g>
+
+            <!-- Distant Purple City Skyline (Loop A + Loop B) -->
+            <g class="city-far">
+              <rect x="0" y="96" width="56" height="84" fill="#1e0b36" />
+              <rect x="64" y="78" width="68" height="102" fill="#250d42" />
+              <rect x="140" y="106" width="52" height="74" fill="#1e0b36" />
+              <rect x="200" y="84" width="74" height="96" fill="#2b0f4d" />
+              <rect x="284" y="98" width="60" height="82" fill="#1e0b36" />
+              <rect x="352" y="72" width="76" height="108" fill="#250d42" />
+              <rect x="436" y="102" width="58" height="78" fill="#1e0b36" />
+              <rect x="502" y="82" width="70" height="98" fill="#2b0f4d" />
+              <rect x="580" y="92" width="64" height="88" fill="#1e0b36" />
+              <rect x="652" y="76" width="72" height="104" fill="#250d42" />
+              <rect x="732" y="96" width="68" height="84" fill="#1e0b36" />
+
+              <rect x="800" y="96" width="56" height="84" fill="#1e0b36" />
+              <rect x="864" y="78" width="68" height="102" fill="#250d42" />
+              <rect x="940" y="106" width="52" height="74" fill="#1e0b36" />
+              <rect x="1000" y="84" width="74" height="96" fill="#2b0f4d" />
+              <rect x="1084" y="98" width="60" height="82" fill="#1e0b36" />
+              <rect x="1152" y="72" width="76" height="108" fill="#250d42" />
+              <rect x="1236" y="102" width="58" height="78" fill="#1e0b36" />
+              <rect x="1302" y="82" width="70" height="98" fill="#2b0f4d" />
+              <rect x="1380" y="92" width="64" height="88" fill="#1e0b36" />
+              <rect x="1452" y="76" width="72" height="104" fill="#250d42" />
+              <rect x="1532" y="96" width="68" height="84" fill="#1e0b36" />
+            </g>
+
+            <!-- Foreground Buildings with Neon Violet/Pink Windows -->
+            <g class="city-near">
+              <rect x="20" y="114" width="70" height="66" fill="#120524" />
+              <rect class="win-glow" x="32" y="124" width="8" height="8" />
+              <rect x="48" y="124" width="8" height="8" fill="#c084fc" />
+              <rect x="64" y="124" width="8" height="8" fill="#f472b6" />
+              <rect x="32" y="140" width="8" height="8" fill="#a855f7" />
+              <rect class="win-glow" x="64" y="140" width="8" height="8" />
+
+              <rect x="170" y="108" width="82" height="72" fill="#16072b" />
+              <rect x="184" y="120" width="10" height="8" fill="#ec4899" />
+              <rect class="win-glow" x="204" y="120" width="10" height="8" />
+              <rect x="224" y="120" width="10" height="8" fill="#c084fc" />
+              <rect x="184" y="136" width="10" height="8" fill="#a855f7" />
+              <rect x="224" y="136" width="10" height="8" fill="#f472b6" />
+
+              <rect x="350" y="118" width="74" height="62" fill="#120524" />
+              <rect class="win-glow" x="364" y="128" width="8" height="8" />
+              <rect x="382" y="128" width="8" height="8" fill="#ec4899" />
+              <rect x="400" y="128" width="8" height="8" fill="#c084fc" />
+
+              <rect x="530" y="104" width="86" height="76" fill="#16072b" />
+              <rect x="546" y="116" width="10" height="8" fill="#c084fc" />
+              <rect class="win-glow" x="566" y="116" width="10" height="8" />
+              <rect x="586" y="116" width="10" height="8" fill="#ec4899" />
+
+              <!-- Duplicate Block for Loop -->
+              <rect x="820" y="114" width="70" height="66" fill="#120524" />
+              <rect class="win-glow" x="832" y="124" width="8" height="8" />
+              <rect x="848" y="124" width="8" height="8" fill="#c084fc" />
+              <rect x="864" y="124" width="8" height="8" fill="#f472b6" />
+
+              <rect x="970" y="108" width="82" height="72" fill="#16072b" />
+              <rect x="984" y="120" width="10" height="8" fill="#ec4899" />
+              <rect class="win-glow" x="1004" y="120" width="10" height="8" />
+              <rect x="1024" y="120" width="10" height="8" fill="#c084fc" />
+
+              <rect x="1150" y="118" width="74" height="62" fill="#120524" />
+              <rect class="win-glow" x="1164" y="128" width="8" height="8" />
+              <rect x="1182" y="128" width="8" height="8" fill="#ec4899" />
+
+              <rect x="1330" y="104" width="86" height="76" fill="#16072b" />
+              <rect x="1346" y="116" width="10" height="8" fill="#c084fc" />
+              <rect class="win-glow" x="1366" y="116" width="10" height="8" />
+            </g>
+
+            <!-- Floating Code Blocks / Neon Orbs to Jump Over -->
+            <g class="code-block-a">
+              <rect x="0" y="156" width="24" height="24" fill="#2e1065" stroke="#ec4899" stroke-width="2" />
+              <rect x="6" y="164" width="4" height="8" fill="#f472b6" />
+              <rect x="14" y="164" width="4" height="8" fill="#c084fc" />
+            </g>
+
+            <g class="code-block-b">
+              <rect x="0" y="158" width="22" height="22" fill="#4c1d95" stroke="#a855f7" stroke-width="2" />
+              <rect x="7" y="165" width="8" height="8" fill="#f9a8d4" />
+            </g>
+
+            <!-- Pixel Dev Runner (Robot/Coder) -->
+            <g class="runner-body" transform="translate(135, 144)">
+              <!-- Neon Scarf / Trail -->
+              <rect x="-8" y="10" width="8" height="4" fill="#ec4899" />
+              <rect x="-14" y="12" width="6" height="4" fill="#a855f7" />
+              <!-- Helmet / Head -->
+              <rect x="0" y="0" width="18" height="14" fill="#7c3aed" />
+              <rect x="4" y="4" width="12" height="6" fill="#090514" />
+              <!-- Glowing Visor Eyes -->
+              <rect x="7" y="6" width="3" height="3" fill="#f472b6" />
+              <rect x="12" y="6" width="3" height="3" fill="#f472b6" />
+              <!-- Hoodie Torso -->
+              <rect x="2" y="14" width="14" height="12" fill="#581c87" />
+              <rect x="7" y="17" width="4" height="5" fill="#ec4899" />
+              <!-- Running Legs Frame A -->
+              <g class="leg-a">
+                <rect x="3" y="26" width="4" height="10" fill="#c084fc" />
+                <rect x="11" y="26" width="4" height="7" fill="#9333ea" />
+                <rect x="2" y="34" width="6" height="2" fill="#f472b6" />
+              </g>
+              <!-- Running Legs Frame B -->
+              <g class="leg-b">
+                <rect x="4" y="26" width="4" height="7" fill="#9333ea" />
+                <rect x="10" y="26" width="4" height="10" fill="#c084fc" />
+                <rect x="10" y="34" width="6" height="2" fill="#f472b6" />
+              </g>
+            </g>
+
+            <!-- Ground / Neon Cyber Deck -->
+            <rect x="0" y="180" width="800" height="40" fill="#07030f" />
+            <rect x="0" y="180" width="800" height="4" fill="url(#neonRoad)" />
+            <g class="road-grid" fill="#6b21a8" opacity="0.7">
+              <rect x="0" y="192" width="24" height="3" />
+              <rect x="40" y="192" width="24" height="3" />
+              <rect x="80" y="192" width="24" height="3" />
+              <rect x="120" y="192" width="24" height="3" />
+              <rect x="160" y="192" width="24" height="3" />
+              <rect x="200" y="192" width="24" height="3" />
+              <rect x="240" y="192" width="24" height="3" />
+              <rect x="280" y="192" width="24" height="3" />
+              <rect x="320" y="192" width="24" height="3" />
+              <rect x="360" y="192" width="24" height="3" />
+              <rect x="400" y="192" width="24" height="3" />
+              <rect x="440" y="192" width="24" height="3" />
+              <rect x="480" y="192" width="24" height="3" />
+              <rect x="520" y="192" width="24" height="3" />
+              <rect x="560" y="192" width="24" height="3" />
+              <rect x="600" y="192" width="24" height="3" />
+              <rect x="640" y="192" width="24" height="3" />
+              <rect x="680" y="192" width="24" height="3" />
+              <rect x="720" y="192" width="24" height="3" />
+              <rect x="760" y="192" width="24" height="3" />
+              <rect x="800" y="192" width="24" height="3" />
+            </g>
+
+            <!-- Subtle Title Tag -->
+            <text x="16" y="211" fill="#e879f9" font-family="monospace" font-size="11" letter-spacing="1">NIGHT CITY DEV RUNNER // AUTO-LOOP</text>
+          </svg>
+          EOF
+
+      - name: Commit and push updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/night-city-runner.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update Night City Dev Runner pixel SVG"
+            git push
+          fi
