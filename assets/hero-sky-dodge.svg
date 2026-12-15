@@ -1,112 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-labelledby="title desc">
+  <title id="title">A hot-air balloon floating through a colorful sky</title>
+  <desc id="desc">A bright, dreamy sky with soft clouds, a glowing sun, distant birds, and a gently floating hot-air balloon.</desc>
   <defs>
-    <linearGradient id="skyBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#05030a" />
-      <stop offset="55%" stop-color="#190833" />
-      <stop offset="100%" stop-color="#3b0d63" />
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#78c9ee" />
+      <stop offset="0.58" stop-color="#b8e4ed" />
+      <stop offset="1" stop-color="#ffd1b8" />
     </linearGradient>
-    <linearGradient id="handBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7" />
-      <stop offset="100%" stop-color="#f472b6" />
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff5c2" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#fff5c2" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="balloon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a8b" />
+      <stop offset="0.52" stop-color="#f46f8e" />
+      <stop offset="1" stop-color="#9b72d8" />
     </linearGradient>
+    <clipPath id="balloonClip">
+      <path d="M0-43C-27-43-39-21-35 2c3 17 17 31 29 41h12C18 29 32 15 35 2 39-21 27-43 0-43Z" />
+    </clipPath>
     <style>
-      @keyframes heroFloat {
-        0%, 100% { transform: translateY(0px); }
-        25% { transform: translateY(-34px); }
-        50% { transform: translateY(10px); }
-        75% { transform: translateY(-28px); }
+      @keyframes balloonFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-9px); }
       }
-      @keyframes handReach {
-        0%, 100% { transform: translateX(0px); }
-        50% { transform: translateX(10px); }
+      @keyframes cloudDrift {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(9px); }
       }
-      @keyframes skyBuildingStream {
-        0% { transform: translateX(840px); }
-        100% { transform: translateX(-180px); }
+      @keyframes glimmer {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
       }
-      @keyframes codeItemA {
-        0% { transform: translateX(840px) translateY(0px); }
-        100% { transform: translateX(-160px) translateY(-10px); }
+      .balloon-float { animation: balloonFloat 4.5s ease-in-out infinite; }
+      .cloud-drift { animation: cloudDrift 8s ease-in-out infinite; }
+      .cloud-slow { animation: cloudDrift 11s ease-in-out infinite reverse; }
+      .glimmer { animation: glimmer 3s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .balloon-float, .cloud-drift, .cloud-slow, .glimmer { animation: none; }
       }
-      @keyframes codeItemB {
-        0% { transform: translateX(840px) translateY(0px); }
-        100% { transform: translateX(-160px) translateY(12px); }
-      }
-      @keyframes codeItemC {
-        0% { transform: translateX(840px) translateY(0px); }
-        100% { transform: translateX(-160px) translateY(-4px); }
-      }
-
-      .hero-group { animation: heroFloat 3.6s ease-in-out infinite; }
-      .hero-hand { animation: handReach 1.2s ease-in-out infinite; }
-      .sky-b1 { animation: skyBuildingStream 5.2s linear infinite; }
-      .sky-b2 { animation: skyBuildingStream 6.6s linear infinite 2.2s; }
-      .sky-b3 { animation: skyBuildingStream 4.5s linear infinite 3.7s; }
-      .code-a { animation: codeItemA 3.1s linear infinite; }
-      .code-b { animation: codeItemB 3.7s linear infinite 1.1s; }
-      .code-c { animation: codeItemC 2.8s linear infinite 2.0s; }
     </style>
   </defs>
 
-  <!-- Black to Dark Purple Sky -->
-  <rect width="800" height="220" fill="url(#skyBg)" />
+  <rect width="800" height="220" fill="url(#sky)" />
+  <circle cx="650" cy="66" r="78" fill="url(#sunGlow)" />
+  <circle cx="650" cy="66" r="25" fill="#fff1b8" />
+  <circle cx="642" cy="58" r="20" fill="#fff8d8" opacity="0.55" />
 
-  <!-- Subtle Grid Lines in Sky -->
-  <g stroke="#7e22ce" stroke-opacity="0.14" stroke-width="1">
-    <line x1="0" y1="55" x2="800" y2="55" />
-    <line x1="0" y1="110" x2="800" y2="110" />
-    <line x1="0" y1="165" x2="800" y2="165" />
+  <g fill="#fff" opacity="0.32">
+    <circle cx="104" cy="63" r="36" /><circle cx="147" cy="70" r="27" /><circle cx="75" cy="77" r="24" />
+    <circle cx="702" cy="157" r="35" /><circle cx="744" cy="163" r="26" /><circle cx="674" cy="169" r="23" />
+  </g>
+  <g class="cloud-drift" fill="#fff" opacity="0.88">
+    <ellipse cx="114" cy="72" rx="41" ry="13" />
+    <circle cx="91" cy="67" r="15" /><circle cx="113" cy="59" r="21" /><circle cx="137" cy="68" r="15" />
+  </g>
+  <g class="cloud-slow" fill="#fff" opacity="0.78">
+    <ellipse cx="704" cy="158" rx="48" ry="14" />
+    <circle cx="678" cy="151" r="16" /><circle cx="704" cy="144" r="23" /><circle cx="733" cy="153" r="17" />
+  </g>
+  <g class="cloud-drift" fill="#fff" opacity="0.68">
+    <ellipse cx="255" cy="177" rx="45" ry="12" />
+    <circle cx="232" cy="171" r="14" /><circle cx="256" cy="164" r="19" /><circle cx="280" cy="172" r="14" />
   </g>
 
-  <!-- Sky Floating / Streaming Buildings (No Ground, Pure Sky Loop) -->
-  <g class="sky-b1">
-    <rect x="0" y="24" width="66" height="26" rx="4" fill="#230b3d" stroke="#7c3aed" stroke-width="1.5" />
-    <rect x="8" y="31" width="12" height="5" rx="1" fill="#c084fc" opacity="0.7" />
-    <rect x="26" y="31" width="16" height="5" rx="1" fill="#f472b6" opacity="0.7" />
-    <rect x="8" y="40" width="22" height="4" rx="1" fill="#9333ea" opacity="0.6" />
+  <g fill="none" stroke="#fffdf2" stroke-linecap="round" stroke-width="2.5" opacity="0.8">
+    <path d="M278 55q8-8 16 0q8-8 16 0" />
+    <path d="M555 124q7-7 14 0q7-7 14 0" />
+    <path d="M185 112q6-6 12 0q6-6 12 0" />
+  </g>
+  <g class="glimmer" fill="#fff8d8">
+    <path d="M516 49l2.5 7.5L526 59l-7.5 2.5L516 69l-2.5-7.5L506 59l7.5-2.5Z" />
+    <path d="M347 39l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2Z" />
+    <circle cx="585" cy="83" r="2.5" />
   </g>
 
-  <g class="sky-b2">
-    <rect x="0" y="156" width="76" height="30" rx="4" fill="#1d0936" stroke="#a855f7" stroke-width="1.5" />
-    <rect x="10" y="164" width="18" height="5" rx="1" fill="#ec4899" opacity="0.7" />
-    <rect x="34" y="164" width="14" height="5" rx="1" fill="#c084fc" opacity="0.7" />
-    <rect x="10" y="174" width="32" height="5" rx="1" fill="#7c3aed" opacity="0.6" />
-  </g>
-
-  <g class="sky-b3">
-    <rect x="0" y="88" width="58" height="24" rx="4" fill="#290c47" stroke="#ec4899" stroke-width="1.2" opacity="0.85" />
-    <rect x="8" y="96" width="20" height="4" rx="1" fill="#f9a8d4" opacity="0.75" />
-    <rect x="34" y="96" width="12" height="4" rx="1" fill="#a855f7" opacity="0.75" />
-  </g>
-
-  <!-- Incoming Code Pieces, Boxes & Blocks (Hero Dodges Up/Down) -->
-  <g class="code-a">
-    <rect x="0" y="54" width="64" height="22" rx="5" fill="#2e1065" stroke="#ec4899" stroke-width="1.8" />
-    <text x="10" y="69" fill="#f9a8d4" font-family="monospace" font-size="11" font-weight="bold">&lt;/&gt; api</text>
-  </g>
-
-  <g class="code-b">
-    <rect x="0" y="128" width="28" height="28" rx="5" fill="#4c1d95" stroke="#c084fc" stroke-width="1.8" />
-    <rect x="8" y="136" width="12" height="12" rx="2" fill="#f472b6" opacity="0.85" />
-  </g>
-
-  <g class="code-c">
-    <rect x="0" y="94" width="74" height="22" rx="5" fill="#1e0b36" stroke="#a855f7" stroke-width="1.8" />
-    <text x="10" y="109" fill="#d8b4fe" font-family="monospace" font-size="11" font-weight="bold">{ JSON }</text>
-  </g>
-
-  <!-- Simple Clean Hero in the Middle (Head, Cloak/Body, Extended Hand Only) -->
-  <g class="hero-group" transform="translate(215, 86)">
-    <!-- Clean Flowing Cloak (Loguwa) -->
-    <path d="M 14 14 L 38 14 L 46 46 L 4 46 Z" fill="#6d28d9" stroke="#e879f9" stroke-width="1.5" />
-    <!-- Simple Head / Visor -->
-    <rect x="14" y="0" width="24" height="18" rx="6" fill="#9333ea" stroke="#f472b6" stroke-width="1.5" />
-    <rect x="23" y="6" width="12" height="5" rx="2" fill="#05030a" />
-    <rect x="26" y="7" width="6" height="3" rx="1" fill="#f472b6" />
-    <!-- Extended Hand Forward -->
-    <g class="hero-hand">
-      <rect x="36" y="21" width="26" height="7" rx="3.5" fill="url(#handBeam)" />
-      <circle cx="64" cy="24.5" r="3.5" fill="#f9a8d4" />
+  <g transform="translate(402 101)">
+    <g class="balloon-float">
+      <path d="M-16 31l4 14M16 31l-4 14" fill="none" stroke="#875a71" stroke-width="1.5" />
+      <path d="M-12 42h24l-2 14h-20Z" fill="#9a684f" stroke="#795341" stroke-width="1.5" />
+      <path d="M-8 46h16" stroke="#d5a77f" stroke-width="1.5" />
+      <path d="M0-43C-27-43-39-21-35 2c3 17 17 31 29 41h12C18 29 32 15 35 2 39-21 27-43 0-43Z" fill="url(#balloon)" stroke="#fff5e7" stroke-width="2" />
+      <g clip-path="url(#balloonClip)" opacity="0.55">
+        <path d="M-18-43L-7-43L-4 38L-12 38Z" fill="#ffe3a3" />
+        <path d="M12-43L22-43L10 38L3 38Z" fill="#7353bd" />
+        <path d="M-38-4h76v8h-76Z" fill="#ffd09b" opacity="0.6" />
+      </g>
+      <path d="M-22-20q5-13 16-15" fill="none" stroke="#fff4e8" stroke-linecap="round" stroke-width="3" opacity="0.55" />
+      <path d="M-11 38h22" stroke="#fff0dd" stroke-width="2" />
     </g>
   </g>
+
+  <path d="M0 207q130-18 257 0t271 0q133-18 272 0v13H0Z" fill="#fff" opacity="0.2" />
 </svg>
