@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- Animated Banner with "Vimitha Pro Coding" -->
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,45:6d28d9,100:10b981&height=205&section=header&text=Vimitha%20Pro%20Coding&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Express%20and%20FastAPI%20%7C%20React%20and%20TypeScript&descAlignY=61&descSize=15" width="100%" alt="Vimitha Pro Coding Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:05030a,45:581c87,78:7e22ce,100:ec4899&height=205&section=header&text=Vimitha%20Pro%20Coding&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Express%20and%20FastAPI%20%7C%20React%20and%20TypeScript&descAlignY=61&descSize=15" width="100%" alt="Vimitha Pro Coding Banner" />
 
   <!-- Animated Coding GIF -->
   <br />
@@ -11,7 +11,7 @@
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:10b981,100:0f172a&height=3&section=header" width="100%" alt="divider" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05030a,50:d946ef,100:05030a&height=3&section=header" width="100%" alt="divider" />
 
 ## Arsenal
 
@@ -37,10 +37,18 @@
 ### Core Focus Areas
 `Frontend Development` `Backend &amp; REST APIs` `Database Design (SQLite3)` `Python OOP &amp; CustomTkinter` `Socket Programming` `Linux &amp; Bash` `Git &amp; GitHub Workflows` `C++ Fundamentals`
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:8b5cf6,100:0f172a&height=3&section=header" width="100%" alt="divider" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05030a,50:ec4899,100:05030a&height=3&section=header" width="100%" alt="divider" />
 
 ## Tech &amp; Tools
 
 <p align="left">
   <img src="https://skillicons.dev/icons?i=vscode,py,js,ts,nodejs,react,html,css,express,fastapi,sqlite,git,github,linux,bash,cpp&perline=8" alt="Tech and Tools Icons" />
 </p>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:05030a,50:8b5cf6,100:05030a&height=3&section=header" width="100%" alt="divider" />
+
+## Hero Sky Code Dodge
+
+<div align="center">
+  <img src="./assets/hero-sky-dodge.svg" width="100%" alt="Hero Sky Code Dodge Animation" />
+</div>
