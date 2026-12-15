@@ -1,0 +1,129 @@
+name: Generate Retro Stack Game Scene
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Every Monday at 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-scene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate animated retro terminal SVG
+        run: |
+          mkdir -p assets
+          cat << 'EOF' > generate_scene.py
+          svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="100%" height="210">
+            <style>
+              .bg { fill: #090d16; stroke: #1e293b; stroke-width: 2; rx: 12; }
+              .topbar { fill: #0f172a; }
+              .title { font-family: monospace; font-size: 13px; fill: #cbd5e1; font-weight: bold; }
+              .sub { font-family: monospace; font-size: 11px; fill: #94a3b8; }
+              .node-box { fill: #0f172a; stroke-width: 2; rx: 6; }
+              .label { font-family: monospace; font-size: 12px; font-weight: bold; }
+              .packet { fill: #10b981; }
+              .packet-alt { fill: #a78bfa; }
+
+              @keyframes pulseGlow {
+                0%, 100% { opacity: 0.45; }
+                50% { opacity: 1; }
+              }
+              @keyframes walkBot {
+                0%, 100% { transform: translateX(0px) translateY(0px); }
+                25% { transform: translateX(95px) translateY(-3px); }
+                50% { transform: translateX(190px) translateY(0px); }
+                75% { transform: translateX(95px) translateY(-3px); }
+              }
+              @keyframes movePacket {
+                0% { transform: translateX(0px); opacity: 0; }
+                15% { opacity: 1; }
+                85% { opacity: 1; }
+                100% { transform: translateX(130px); opacity: 0; }
+              }
+
+              .glow { animation: pulseGlow 2.2s infinite ease-in-out; }
+              .bot { animation: walkBot 5.5s infinite ease-in-out; }
+              .pkt { animation: movePacket 2.4s infinite linear; }
+              .pkt2 { animation: movePacket 2.4s infinite linear 1.2s; }
+            </style>
+
+            <!-- Main Terminal Window -->
+            <rect x="1" y="1" width="838" height="208" class="bg" />
+            <path d="M1 13 Q1 1 13 1 L827 1 Q839 1 839 13 L839 34 L1 34 Z" class="topbar" />
+            <circle cx="22" cy="18" r="5" fill="#ef4444" />
+            <circle cx="40" cy="18" r="5" fill="#f59e0b" />
+            <circle cx="58" cy="18" r="5" fill="#10b981" />
+            <text x="82" y="22" class="title">vimitha@stack-arcade:~/full-stack-quest</text>
+            <text x="640" y="22" class="sub">[TS • REACT • FASTAPI • EXPRESS]</text>
+
+            <!-- Grid Floor -->
+            <line x1="24" y1="168" x2="816" y2="168" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
+
+            <!-- Node 1: React + TypeScript UI -->
+            <rect x="45" y="64" width="160" height="62" class="node-box" stroke="#38bdf8" />
+            <text x="62" y="88" class="label" fill="#38bdf8">UI: REACT + TS</text>
+            <text x="62" y="109" class="sub">Components &amp; State</text>
+
+            <!-- Link 1 -> 2 -->
+            <line x1="205" y1="95" x2="335" y2="95" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" />
+            <rect x="205" y="90" width="12" height="10" rx="2" class="packet pkt" />
+
+            <!-- Node 2: Express + FastAPI -->
+            <rect x="335" y="64" width="175" height="62" class="node-box" stroke="#8b5cf6" />
+            <text x="350" y="88" class="label" fill="#a78bfa">API: EXPRESS + FASTAPI</text>
+            <text x="350" y="109" class="sub">REST Routes &amp; Auth</text>
+
+            <!-- Link 2 -> 3 -->
+            <line x1="510" y1="95" x2="635" y2="95" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" />
+            <rect x="510" y="90" width="12" height="10" rx="2" class="packet-alt pkt2" />
+
+            <!-- Node 3: SQLite3 -->
+            <rect x="635" y="64" width="160" height="62" class="node-box" stroke="#10b981" />
+            <text x="652" y="88" class="label" fill="#34d399">DB: SQLITE3</text>
+            <text x="652" y="109" class="sub">Tables &amp; Queries</text>
+
+            <!-- Collectible Pixel Code Blocks on Floor -->
+            <g class="glow">
+              <rect x="140" y="148" width="14" height="14" fill="#6d28d9" rx="2" />
+              <rect x="265" y="148" width="14" height="14" fill="#10b981" rx="2" />
+              <rect x="390" y="148" width="14" height="14" fill="#38bdf8" rx="2" />
+            </g>
+
+            <!-- Pixel Dev Character -->
+            <g class="bot">
+              <!-- Head -->
+              <rect x="64" y="132" width="18" height="14" fill="#e2e8f0" rx="2" />
+              <!-- Visor / Eyes -->
+              <rect x="68" y="137" width="4" height="4" fill="#0f172a" />
+              <rect x="75" y="137" width="4" height="4" fill="#0f172a" />
+              <!-- Body -->
+              <rect x="66" y="146" width="14" height="12" fill="#10b981" rx="2" />
+              <!-- Feet -->
+              <rect x="66" y="158" width="5" height="8" fill="#6d28d9" />
+              <rect x="75" y="158" width="5" height="8" fill="#6d28d9" />
+            </g>
+
+            <!-- Status Footer -->
+            <text x="24" y="192" class="sub">STATUS: ALL SERVICES ONLINE • ZERO CONTRIBUTION-GRAPH DEPENDENCY</text>
+          </svg>
+          """
+          with open("assets/retro-stack-scene.svg", "w", encoding="utf-8") as f:
+              f.write(svg.strip())
+          EOF
+          python3 generate_scene.py
+
+      - name: Commit updated SVG scene
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/retro-stack-scene.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update retro stack scene SVG"
+            git push
+          fi
