@@ -1,20 +1,21 @@
 <div align="center">
 
   <!-- Animated Banner with "Vimitha Pro Coding" -->
-  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0f172a,50:1d4ed8,100:06b6d4&amp;height=190&amp;section=header&amp;text=Vimitha%20Pro%20Coding&amp;fontSize=42&amp;fontColor=ffffff&amp;animation=twinkling&amp;fontAlignY=38&amp;desc=Full-Stack%20Developer%20%7C%20Backend%20%26%20UI%20Builder&amp;descAlignY=58&amp;descSize=17" alt="Vimitha Pro Coding Banner" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,45:6d28d9,100:10b981&height=205&section=header&text=Vimitha%20Pro%20Coding&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Express%20and%20FastAPI%20%7C%20React%20and%20TypeScript&descAlignY=61&descSize=15" width="100%" alt="Vimitha Pro Coding Banner" />
 
-  <!-- Auto Typing Sentences -->
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=20&amp;duration=2800&amp;pause=900&amp;color=38BDF8&amp;center=true&amp;vCenter=true&amp;repeat=true&amp;width=760&amp;lines=Building+clean+APIs+with+FastAPI%2C+Node.js+%26+Express;Crafting+interactive+UIs+with+React+%26+TypeScript;Writing+structured+code+in+Python+%26+C%2B%2B;Managing+versions+with+Git+%26+GitHub+on+Linux" alt="Typing SVG" />
-  </a>
+  <!-- Animated Coding GIF -->
+  <br />
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x6eG55bmx5eG55bmx5eG55bmx5eG55bmx5eG55bmx5eG55/qgQUggAC3Pfw6/giphy.gif" width="460" alt="Coding Animation" />
+
+  <h3>Building scalable APIs with Express &amp; FastAPI • Crafting modern UIs with React &amp; TypeScript</h3>
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:10b981,100:0f172a&height=3&section=header" width="100%" alt="divider" />
 
 ## Arsenal
 
-### Languages & Runtimes
+### Languages &amp; Runtimes
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
@@ -24,24 +25,22 @@
   <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
 </p>
 
-### Web, Backend & Database
+### Web, Backend &amp; Database
 <p>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/SQLite3-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite3" />
+  <img src="https://img.shields.io/badge/Express-6D28D9?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/FastAPI-059669?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/SQLite3-0284C7?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite3" />
 </p>
 
 ### Core Focus Areas
-`Frontend Development` `Backend & REST APIs` `Database Design (SQLite3)` `Python OOP & CustomTkinter` `Socket Programming` `Linux & Bash` `Git & GitHub Workflows` `C++ Fundamentals`
+`Frontend Development` `Backend &amp; REST APIs` `Database Design (SQLite3)` `Python OOP &amp; CustomTkinter` `Socket Programming` `Linux &amp; Bash` `Git &amp; GitHub Workflows` `C++ Fundamentals`
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:8b5cf6,100:0f172a&height=3&section=header" width="100%" alt="divider" />
 
-## Tech & Tools
+## Tech &amp; Tools
 
 <p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=vscode,py,js,ts,nodejs,react,html,css,express,fastapi,sqlite,git,github,linux,bash,cpp&perline=8" alt="Tech and Tools Icons" />
-  </a>
+  <img src="https://skillicons.dev/icons?i=vscode,py,js,ts,nodejs,react,html,css,express,fastapi,sqlite,git,github,linux,bash,cpp&perline=8" alt="Tech and Tools Icons" />
 </p>
